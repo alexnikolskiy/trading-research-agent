@@ -1,0 +1,21 @@
+{
+  "_comment": "Крошечная локальная память исследований / хранилище экспериментов для MVP. В продакшене это превращается в структурированную БД (факты) плюс векторный индекс (семантическая близость). Здесь мы храним лишь несколько прошлых экспериментов и используем простое ПЕРЕСЕЧЕНИЕ ТЕГОВ для дедупликации, чтобы агент не перепроверял уже опробованную идею.",
+  "experiments": [
+    {
+      "hypothesis_id": "H0-OI-01",
+      "title": "Require open-interest recovery before re-entry",
+      "hypothesis_class": "entry_filter",
+      "tags": ["oi_recovery", "re_entry"],
+      "result": "rejected",
+      "reason": "no significant PnL improvement in the 2025-Q4 backtest"
+    },
+    {
+      "hypothesis_id": "H0-VOL-02",
+      "title": "Volatility-scaled position sizing",
+      "hypothesis_class": "position_sizing",
+      "tags": ["position_sizing", "volatility"],
+      "result": "shelved",
+      "reason": "needs walk-forward validation before another backtest"
+    }
+  ]
+}

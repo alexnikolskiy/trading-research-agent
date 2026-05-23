@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Виртуальные окружения
+.venv/
+venv/
+
+# Секреты / локальное окружение
+.env
+
+# Локальные (личные) настройки Claude Code
+.claude/settings.local.json
+
+# Сгенерированные отчёты (папку оставляем, файлы игнорируем)
+reports/*.md
+!reports/.gitkeep

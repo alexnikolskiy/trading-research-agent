@@ -1,0 +1,23 @@
+{
+  "_comment": "Заранее посчитанные dummy-результаты paper/форвард-теста, ключ — hypothesis_id. Tool форвард-теста ищет гипотезу здесь; если её нет, откатывается к детерминированной симуляции. Это моделирует поэтапную методологию: на форвард-тест идут только победители бэктеста, и paper-гейт отсеивает их ещё раз. Обратите внимание: H202 и H203 проходят исторический бэктест, но НЕ проходят более строгий форвард-гейт.",
+  "results": {
+    "H201": {
+      "candidate_pnl_delta_pct": 4.5,
+      "candidate_expectancy_delta_pct": 1.2,
+      "max_drawdown_delta_pct": -3.0,
+      "trade_count_delta_pct": -8.0
+    },
+    "H202": {
+      "candidate_pnl_delta_pct": 1.0,
+      "candidate_expectancy_delta_pct": 0.3,
+      "max_drawdown_delta_pct": -1.0,
+      "trade_count_delta_pct": 0.0
+    },
+    "H203": {
+      "candidate_pnl_delta_pct": 2.5,
+      "candidate_expectancy_delta_pct": -0.4,
+      "max_drawdown_delta_pct": 0.0,
+      "trade_count_delta_pct": 0.0
+    }
+  }
+}

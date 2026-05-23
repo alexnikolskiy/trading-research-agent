@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trading-research-agent"
+version = "0.1.0"
+description = "Small LangGraph skeleton (MVP) for a trading research agent (dummy data only)."
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=1.2,<2",
+    "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.15"]
+
+# Раскладка src/: импортируемый пакет лежит в src/.
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Благодаря этому `python -m pytest` работает из корня репозитория БЕЗ установки и
+# БЕЗ PYTHONPATH: pytest сам добавляет ./src в sys.path.
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+# Ruff — линтер (аналог ESLint в JS): ловит неиспользуемые импорты, порядок
+# импортов, баг-паттерны, устаревшие конструкции и длину строк.
+# Запуск:  ruff check .        (проверить)
+#          ruff check --fix .  (починить автофиксируемое)
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/W — стиль (pycodestyle), F — ошибки (pyflakes), I — порядок импортов (isort),
+# B — частые баг-паттерны (bugbear), UP — устаревшие конструкции (pyupgrade).
+select = ["E", "W", "F", "I", "B", "UP"]
